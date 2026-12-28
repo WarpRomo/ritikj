@@ -3,6 +3,31 @@ const at = (root, s) => root.querySelector(s);
 const random = (a, b) => a + Math.random() * (b - a);
 document.querySelector('.play').hidden = false;
 
+// ---------- Tabs: one thing at a time
+const tabs = [...document.querySelectorAll('.tabs button')];
+function show(tab) {
+  const before = tab.getBoundingClientRect().top;
+  for (const t of tabs) {
+    const on = t === tab;
+    t.setAttribute('aria-selected', on);
+    t.tabIndex = on ? 0 : -1;
+    document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+  }
+  dispatchEvent(new Event('resize'));   // each one draws itself to fit once it can be seen
+  scrollBy(0, tab.getBoundingClientRect().top - before);   // keep the tabs where they were
+}
+tabs.forEach((tab, i) => {
+  tab.addEventListener('click', () => show(tab));
+  tab.addEventListener('keydown', e => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (!step) return;
+    const next = tabs[(i + step + tabs.length) % tabs.length];
+    next.focus();
+    show(next);
+  });
+});
+show(tabs[0]);
+
 // ---------- 1. Where is this going?
 // Dots: 50% time horizons in minutes, for each model that set a new high.
 // From METR, Time Horizon 1.1, CC BY 4.0: https://metr.org/time-horizons/
@@ -29,6 +54,7 @@ document.querySelector('.play').hidden = false;
   const month = d => d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
 
   function draw() {
+    if (!plot.clientWidth) return;
     const w = plot.clientWidth, h = Math.min(400, Math.max(270, w * .55)), small = w < 480;
     const L = small ? 90 : 96, R = 12, T = 10, B = 28;
     const x = t => L + (t - FROM) / (TO - FROM) * (w - L - R);
@@ -107,6 +133,7 @@ document.querySelector('.play').hidden = false;
   }
 
   function draw() {
+    if (!board.clientWidth) return;
     const w = board.clientWidth, L = 50, cell = w < 480 ? 26 : 28, h = GPUS * cell, job = jobs[placed.length];
     const hours = Math.max(24, Math.ceil(greedy * 1.25), Math.max(...free) + 5), x = t => L + t * (w - L - 1) / hours;
     const box = (g, start, j, cls) => `<rect class="${cls}" x="${x(start) + 1}" y="${g * cell + 1}" width="${x(start + j.hours) - x(start) - 2}" height="${j.gpus * cell - 2}" rx="4"/>`;
@@ -175,6 +202,7 @@ document.querySelector('.play').hidden = false;
     says.textContent = `After ${n1} run${n1 > 1 ? 's' : ''} each, the new one looks ${Math.abs(gap).toFixed(1)}% ${gap >= 0 ? 'faster' : 'slower'}. Is it real?`;
   }
   function draw() {
+    if (!plot.clientWidth) return;
     const w = plot.clientWidth, L = 44, x = v => L + (v - LOW) / (HIGH - LOW) * (w - L - 8);
     let s = '';
     ['Old', 'New'].forEach((name, k) => {

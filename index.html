@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#0d1a28" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
-<link rel="stylesheet" href="/style.css?v=2">
+<link rel="stylesheet" href="/style.css?v=3">
 </head>
 <body>
 <main>
@@ -111,8 +111,13 @@
 
 <section class="play" hidden>
   <h2>A few things to play with</h2>
+  <div class="tabs" role="tablist" aria-label="Things to play with">
+    <button type="button" role="tab" id="tab-future" aria-controls="future">AI progress</button>
+    <button type="button" role="tab" id="tab-scheduler" aria-controls="scheduler">Scheduler</button>
+    <button type="button" role="tab" id="tab-faster" aria-controls="faster">Real or noise?</button>
+  </div>
 
-  <figure class="future toy">
+  <figure class="future" id="future" role="tabpanel" aria-labelledby="tab-future">
     <h3>Where is this going?</h3>
     <p>When AI helps build the next AI, does the loop compound or fizzle out? Drag the slider and take a guess.</p>
     <div class="plot"></div>
@@ -124,7 +129,7 @@
     <figcaption>Each dot is the longest task a new AI could finish about half the time, measured by how long it takes a person. Data from <a href="https://metr.org/time-horizons/">METR</a> (CC BY 4.0), who say anything past 16 hours is shaky (the hollow dot). The dashed line is only your guess.</figcaption>
   </figure>
 
-  <figure class="scheduler toy">
+  <figure class="scheduler" id="scheduler" role="tabpanel" aria-labelledby="tab-scheduler">
     <h3>You're the scheduler</h3>
     <p>Eight GPUs and a line of jobs. Place each one, and get them all done as early as you can.</p>
     <p class="next"></p>
@@ -133,7 +138,7 @@
     <div class="row"><button type="button">Start over</button></div>
   </figure>
 
-  <figure class="faster toy">
+  <figure class="faster" id="faster" role="tabpanel" aria-labelledby="tab-faster">
     <h3>Is it really faster?</h3>
     <p>You changed some code and timed it. Half the time the change does nothing. Run it as much as you want, then make the call.</p>
     <div class="plot"></div>
@@ -150,7 +155,7 @@
   <p>Thanks for stopping by!</p>
   <img class="wave" src="/images/wave.svg" width="2000" height="720" alt="">
 </footer>
-<script src="/attention.js?v=2"></script>
-<script src="/play.js?v=2"></script>
+<script src="/attention.js?v=3"></script>
+<script src="/play.js?v=3"></script>
 </body>
 </html>

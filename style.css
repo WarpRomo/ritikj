@@ -63,11 +63,9 @@ h1 {
 }
 .intro p + p { margin-top: .9rem; }
 
-/* Every interactive thing sits in one of these */
 .toy { padding: 1.4rem 1.6rem 1.5rem; border: 1px solid var(--line); border-radius: 10px; }
-.toy + .toy { margin-top: 1.75rem; }
-.toy h3 { font-size: 1.3rem; line-height: 1.3; }
-.toy h3 + p { margin-top: .25rem; color: var(--muted); }
+figure h3 { font-size: 1.3rem; line-height: 1.3; }
+figure h3 + p { margin-top: .25rem; color: var(--muted); }
 .says { margin-top: 1rem; }
 figcaption { margin-top: 1.1rem; padding-top: .8rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 1rem; line-height: 1.45; text-wrap: pretty; }
 
@@ -113,6 +111,13 @@ h3 { font-size: 1.2rem; font-weight: 700; }
 .small li + li { margin-top: .5rem; }
 
 /* The things to play with, run by play.js */
+.play h2 { border: 0; padding: 0; margin-bottom: .6rem; }
+.play { overflow-anchor: none; }
+.tabs { display: flex; gap: 1.8rem; border-bottom: 1px solid var(--line); margin-bottom: 1.5rem; }
+.tabs button { margin-bottom: -1px; padding: .45rem 0 .5rem; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--muted); font: inherit; font-weight: 700; white-space: nowrap; cursor: pointer; }
+.tabs button:hover { color: var(--link); }
+.tabs [aria-selected=true] { color: var(--link); border-color: var(--link); }
+.tabs button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 2px; }
 .play svg { display: block; }
 .play text { fill: var(--muted); font-size: .95rem; }
 .play circle { fill: var(--link); fill-opacity: .55; stroke: var(--link); }
@@ -176,6 +181,8 @@ footer {
 @media (max-width: 38rem) {
   main { padding-top: 2.5rem; }
   .toy { margin-inline: -.6rem; padding: 1.1rem .9rem 1.2rem; }
+  .tabs { gap: 1.3rem; }
+  .tabs button { font-size: 1.1rem; }
   .play .says { min-height: 4.5em; }
   .note { min-height: 3em; }
   .attention .modes button { font-size: 1rem; }
