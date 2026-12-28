@@ -1,145 +1,153 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <link rel="stylesheet" href="styles.css">
-  <script src = "script.js"></script>
-  <title>Ritik Jalisatgi</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ritik Jalisatgi</title>
+<meta name="description" content="Ritik Jalisatgi is a software engineer interested in AI and the systems it runs on. UCLA, June 2027.">
+<link rel="canonical" href="https://ritikj.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ritikj.com/">
+<meta property="og:title" content="Ritik Jalisatgi">
+<meta property="og:description" content="Software engineer interested in AI and the systems it runs on. UCLA, June 2027.">
+<meta property="og:image" content="https://ritikj.com/images/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ritik Jalisatgi, above a wave drawn in thin lines">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fafcfd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1a28" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
 </head>
+<body>
+<main>
 
-<body onload="bodyload()">
-
-  <div id="loading">
-
-    <p id="loadingtext">Loading...</p>
-
-  </div>
-
-
+<header class="intro">
   <div>
-    <img src="images/Cloud1.png" id="cloud1" class="oceanview cloud">
-    <img src="images/Cloud2.png" id="cloud2" class="oceanview cloud">
-    <img src="images/Cloud2.png" id="cloud3" class="oceanview cloud">
-    <img src="images/Cloud3.png" id="cloud4" class="oceanview cloud">
-    <img src="images/Cloud1.png" id="cloud5" class="oceanview cloud">
-    <img src="images/Cloud3.png" id="cloud6" class="oceanview cloud">
-    <img src="images/Cloud1.png" id="cloud7" class="oceanview cloud">
-    <img src="images/Cloud2.png" id="cloud8" class="oceanview cloud">
-
-    <img src="images/Ocean1r.webp" id="ocean1" class="oceanview ocean1">
-    <img src="images/Ocean2r.webp" id="ocean2" class="oceanview ocean2">
-    <img src="images/Ocean3r.webp" id="ocean3" class="oceanview ocean3">
-    <img src="images/sun.png" class="sun">
-    <img src="images/sky2.jpg" id = "skybackground" class="sky">
+    <h1>Ritik Jalisatgi</h1>
+    <p>Hi, I'm Ritik! I'm a software engineer interested in AI and the systems it runs on: GPU kernels, ML compilers, accelerators, and AI agents that help improve them. I study Mathematics of Computation at UCLA and graduate in June 2027.</p>
+    <p>My code is on <a href="https://github.com/WarpRomo">GitHub</a>, and here's my <a href="/Ritik_Jalisatgi.pdf">resume</a>. You can reach me on <a href="https://www.linkedin.com/in/ritik-jalisatgi">LinkedIn</a> or at <a href="mailto:ritik@ucla.edu">ritik@ucla.edu</a>.</p>
   </div>
+  <img class="photo" src="/images/photo.jpg" width="480" height="480" alt="Ritik Jalisatgi">
+</header>
 
-
-
-  <div id="oceantransition"></div>
-
-  <div id="aboutsection">
-
-    <div id="aboutauthor" class="glass">
-      <h1 id="authortitle">Ritik Jalisatgi</h1>
-      <p id="occupation">Computer Science & Engineering</p>
-      <p id="description">Hello! I'm from Sunnyvale, CA and interested in computer science & engineering. You can find the code for this website <a class="link" href="https://github.com/warpromo">here</a>. Looking forward to meeting new people!</p>
-      <div id="contacts">
-
-        <a href="https://github.com/warpromo"><img class="contactimage" src="images/github2.png"></a>
-       
-
-      </div>
-    </div>
-
-    <div id="kelps1">
-      <img src="images/kelp1.png" id="kelp11" class="kelp1"></img>
-      <img src="images/kelp2.png" id="kelp12" class="kelp1"></img>
-      <img src="images/kelp3.png" id="kelp13" class="kelp1"></img>
-      <img src="images/kelp4.png" id="kelp14" class="kelp1"></img>
-    </div>
-
-    <div id="projecttitle">
-      <img id="subimage" src="images/submarine.svg">
-      <img id="propeller" src="images/propeller.webp">
-      <p class="glass" id="projecttitletext">Projects</p>
-    </div>
-
-    <div id="kelps2">
-      <img src="images/kelp1.png" id="kelp11" class="kelp2"></img>
-      <img src="images/kelp2.png" id="kelp12" class="kelp2"></img>
-      <img src="images/kelp3.png" id="kelp13" class="kelp2"></img>
-      <img src="images/kelp4.png" id="kelp14" class="kelp2"></img>
-    </div>
-
-    <div id="projects">
-      <div class="project glass">
-        <p class="projtitle">IntelliFan</p>
-        <p class="projdescription">A <a class="link" href='https://github.com/WarpRomo/IntelliFan'>smart fan</a> that automatically tracks individuals and recognizes hand gestures</p>
-        <img class="projimage" src="images/intellifan.webp"></img>
-      </div>
-
-      <div class="project glass">
-        <p class="projtitle">HeartForce</p>
-        <p class="projdescription">A <a class="link" href='https://devpost.com/software/heartforce'>wrist device</a> designed for astronauts and jet pilots to predict cardiac arrest risk</p>
-        <img class="projimage" src="images/heartforce.webp"></img>
-      </div>
-      
-      <div class="project glass">
-        <p class="projtitle">Theia</p>
-        <p class="projdescription">A <a class="link" href='https://github.com/alexmehta/theia'>device</a> that helps blind individuals learn their environment</p>
-        <img class="projimage" src="images/theiademo.webp"></img>
-      </div>
-
-      <div class="project glass">
-        <p class="projtitle">MLRC Car</p>
-        <p class="projdescription">A <a class="link" href='https://github.com/WarpRomo/self-driving-rc-car'>self-driving RC car</a> built from a Raspberry PI and a toy RC car</p>
-        <img class="projimage" src="images/rc-car.webp"></img>
-      </div>
-
-      <div class="project glass">
-        <p class="projtitle">Soromath</p>
-        <p class="projdescription">A <a class="link" href='https://warpromo.github.io/soromath'>website</a> for helping you train your mental math skills</p>
-        <img class="projimage" src="images/soromathdemo.webp"></img>
-      </div>
-
-      <div class="project glass">
-        <p class="projtitle">Typiebara</p>
-        <p class="projdescription">A <a class="link" href='https://warpromo.github.io/typiebara'>game</a> where you have to type fast to run away from monsters!</p>
-        <img class="projimage" src="images/typiebarademo.webp"></img>
-      </div>
-
-      <div class="project glass">
-        <p class="projtitle">Gokube</p>
-        <p class="projdescription">A <a class="link" href='https://warpromo.github.io/gokube'>game</a> where you have to reach the very top, don't fall down...</p>
-        <img class="projimage" src="images/gokubedemo.webp"></img>
-      </div>
-
-      <div class="project glass">
-        <p class="projtitle">Classy</p>
-        <p class="projdescription">A <a class="link" href="https://github.com/WarpRomo/project-classy">resource</a> for students to learn about school courses</p>
-        <img class="projimage" src="images/classydemo.webp"></img>
-      </div>
-
-    </div>
-
-    <div id="caves">
-      <img src="images/cave1.webp" class="cave" id="cave1"></img>
-      <div id="cavemovers">
-        <img src="images/cave2.webp" class="cave" id="cave2"></img>
-        <img src="images/cave3.webp" class="cave" id="cave3"></img>
-        <img src="images/cave4.webp" class="cave" id="cave4"></img>
-        <img src="images/cave5.webp" class="cave" id="cave5"></img>
-        <p id="cavetext" class="glass">Thanks for visiting!</p>
-      </div>
-    </div>
-
+<figure class="attention" hidden>
+  <div class="grid"></div>
+  <p class="says">&nbsp;</p>
+  <div class="modes">
+    <button type="button" value="standard">Standard <span></span></button>
+    <button type="button" value="flash">FlashAttention <span></span></button>
+    <button type="button" value="linear">Linear <span></span></button>
   </div>
+  <p class="note">&nbsp;</p>
+  <figcaption>Three ways to run attention. Each square is how much one word looks back at another, with real numbers from GPT&#8209;2. Outlined in blue means it's sitting in memory. Point at a word to see where it looks.</figcaption>
+</figure>
 
+<section>
+  <h2>Work</h2>
+  <ul class="entries">
+    <li>
+      <h3>Amazon</h3> <span class="when">Sep to Dec 2026</span>
+      <p>ML compiler intern. I worked on the compiler for an edge-AI neural network accelerator, and ran groups of AI research agents for long stretches to find ways to improve it.</p>
+    </li>
+    <li>
+      <h3>AMD</h3> <span class="when">Jan to Aug 2026</span>
+      <p>AI/HPC systems engineer intern. I helped run large Instinct GPU clusters, served models with vLLM on MI300X, and built ClusterChat, an AI agent that helps engineers use the clusters.</p>
+    </li>
+    <li>
+      <h3>UCLA AI Security Lab</h3> <span class="when">Aug 2026 to now</span>
+      <p>Undergraduate researcher. I'm second author on a paper under review.</p>
+    </li>
+    <li>
+      <h3>Amplio</h3> <span class="when">Sep to Oct 2026</span>
+      <p>Open-source contributor. I had <a href="https://github.com/google-deepmind/amplio/commits?author=WarpRomo">five pull requests merged</a> into Google DeepMind's open-source agent runtime.</p>
+    </li>
+  </ul>
+</section>
 
+<section>
+  <h2>Projects</h2>
+  <ul class="entries">
+    <!-- NEXT PROJECT (GPU kernel write-up): copy this block, fill it in, and leave it at the top.
+    <li>
+      <h3><a href="https://...">Name</a></h3>
+      <p>One plain line about it.</p>
+    </li>
+    -->
+    <li>
+      <h3><a href="https://github.com/WarpRomo/amplio-bench">amplio-bench</a></h3>
+      <p>Tests how well an AI agent holds up on a long task when the requirements keep changing.</p>
+    </li>
+    <li>
+      <h3><a href="https://github.com/WarpRomo/gpt-oss-mi300x">gpt-oss-mi300x</a></h3>
+      <p>Runs OpenAI's open-weight GPT-OSS models on AMD MI300X GPUs, with live dashboards to watch them work.</p>
+    </li>
+    <li>
+      <h3><a href="https://github.com/WarpRomo/slurm-lightsail-cluster">slurm-lightsail-cluster</a></h3>
+      <p>A small SLURM cluster on AWS that sets itself up with Ansible. It trains models, and it also solves Rubik's Cubes.</p>
+    </li>
+    <li>
+      <h3><a href="https://github.com/WarpRomo/gpu-perf-tests">gpu-perf-tests</a></h3>
+      <p>CUDA benchmarks for NVIDIA T4 GPUs: memory bandwidth, compute, and networking between machines.</p>
+    </li>
+  </ul>
+</section>
 
+<section>
+  <h2>Older, and for fun</h2>
+  <ul class="small">
+    <li><a href="https://warpromo.github.io/soromath/">Soromath</a>, a site for practicing mental math (<a href="https://github.com/WarpRomo/soromath">37 stars on GitHub</a>)</li>
+    <li><a href="https://github.com/alexmehta/theia">Theia</a>, a wearable that helps blind people sense what's around them through sound</li>
+    <li><a href="https://github.com/WarpRomo/IntelliFan">IntelliFan</a>, a fan that turns to follow you</li>
+    <li><a href="https://github.com/WarpRomo/HeartForce">HeartForce</a>, a wrist device for astronauts and pilots that won De Anza Hacks 3.0</li>
+    <li><a href="https://warpromo.github.io/typiebara/">Typiebara</a>, a game where you type fast to outrun monsters</li>
+  </ul>
+</section>
+
+<section class="play" hidden>
+  <h2>A few things to play with</h2>
+
+  <figure class="future">
+    <h3>Where is this going?</h3>
+    <p>When AI helps build the next AI, does the loop compound or fizzle out? Drag the slider and take a guess.</p>
+    <div class="plot"></div>
+    <p class="says"></p>
+    <label class="slide"><span>Fizzles</span><input type="range" min="-30" max="30" value="0" aria-label="Does progress fizzle or compound"><span>Compounds</span></label>
+    <figcaption>Each dot is the longest task a new AI could finish about half the time, measured by how long it takes a person. Data from <a href="https://metr.org/time-horizons/">METR</a> (CC BY 4.0), who say anything past 16 hours is shaky (the hollow dot). The dashed line is only your guess.</figcaption>
+  </figure>
+
+  <figure class="scheduler">
+    <h3>You're the scheduler</h3>
+    <p>Eight GPUs and a line of jobs. Place each one, and get them all done as early as you can.</p>
+    <p class="next"></p>
+    <div class="board" tabindex="0" role="application" aria-label="Eight GPUs over time. Use the up and down arrows to choose a spot and Enter to place the job."></div>
+    <p class="says" aria-live="polite"></p>
+    <div class="row"><button type="button">Start over</button></div>
+  </figure>
+
+  <figure class="faster">
+    <h3>Is it really faster?</h3>
+    <p>You changed some code and timed it. Half the time the change does nothing. Run it as much as you want, then make the call.</p>
+    <div class="plot"></div>
+    <p class="says" aria-live="polite"></p>
+    <div class="row">
+      <button type="button">Run again</button>
+      <button type="button">Run 10 more</button>
+      <button type="button">It's faster</button>
+      <button type="button">It's just noise</button>
+    </div>
+  </figure>
+</section>
+
+</main>
+<footer>
+  <p>Thanks for stopping by!</p>
+  <img class="wave" src="/images/wave.svg" width="2000" height="720" alt="">
+</footer>
+<script src="/attention.js"></script>
+<script src="/play.js"></script>
 </body>
-
 </html>

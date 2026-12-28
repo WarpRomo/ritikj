@@ -1,0 +1,158 @@
+:root {
+  --bg: #fafcfd;
+  --ink: #14263a;
+  --muted: #53667b;
+  --link: #175a99;
+  --line: #d9e3ec;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1a28;
+    --ink: #e2eaf2;
+    --muted: #96a9bc;
+    --link: #8bc0f2;
+    --line: #23364a;
+  }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { color-scheme: light dark; -webkit-text-size-adjust: 100%; }
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--ink);
+  font: 1.2rem/1.5 "Times New Roman", Times, "Liberation Serif", serif;
+}
+main {
+  width: 100%;
+  max-width: 47rem;
+  margin: 0 auto;
+  padding: 5.5rem 1.5rem 1rem;
+}
+
+a {
+  color: var(--link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+}
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 2px; }
+ul { list-style: none; }
+p, li { text-wrap: pretty; }
+
+.intro {
+  display: grid;
+  grid-template-columns: 1fr 11rem;
+  gap: 2.75rem;
+  align-items: start;
+}
+.photo {
+  width: 100%;
+  height: auto;
+  margin-top: .6rem;
+  border-radius: 12px;
+}
+h1 {
+  font-size: 2.8rem;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  margin-bottom: 1.1rem;
+}
+.intro p + p { margin-top: .9rem; }
+
+/* The attention figure, run by attention.js */
+.attention { margin-top: 3rem; text-align: center; }
+.attention button { border: 1px solid transparent; border-radius: 6px; background: none; color: inherit; font: inherit; cursor: pointer; }
+.attention button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.grid { --cell: min(1.35rem, 4.3vw); width: fit-content; margin: 0 auto; }
+.grid > div { display: flex; align-items: center; height: var(--cell); }
+.grid i { width: var(--cell); height: var(--cell); margin: 0 -1px -1px 0; border: 1px solid var(--line); }
+.grid i.done { background: color-mix(in srgb, var(--link) calc(8% + var(--w) * .9), transparent); border-color: color-mix(in srgb, var(--link) 60%, var(--bg)); position: relative; }
+.grid i.gone { background: color-mix(in srgb, var(--link) calc(var(--w) * .25), transparent); border-color: var(--line); position: static; }
+.grid.off i { opacity: .45; }
+.grid i.hot { background: var(--link); }
+.grid .on i { box-shadow: 0 -1px var(--link), 0 1px var(--link); position: relative; z-index: 1; }
+.attention .grid button { margin-left: .45rem; padding: 0 .25rem; font-size: min(1.1rem, 4.2vw); line-height: 1.15; background: color-mix(in srgb, var(--link) calc(var(--w, 0%) * .6), transparent); }
+.attention .grid .on button { border-color: var(--link); }
+.says { margin-top: .9rem; }
+.modes { display: flex; justify-content: center; gap: .5rem; margin-top: .7rem; }
+.attention .modes button { flex: 0 1 9.5rem; padding: .35rem .2rem; border-color: var(--line); }
+.attention .modes button:hover, .attention .modes [aria-pressed=true] { border-color: var(--link); color: var(--link); }
+.modes span { display: block; min-height: 1.5em; color: var(--muted); }
+.note { margin-top: .6rem; font-variant-numeric: tabular-nums; }
+figcaption { max-width: 36rem; margin: .7rem auto 0; color: var(--muted); font-size: 1.05rem; text-wrap: balance; }
+
+section { margin-top: 3.5rem; }
+h2 {
+  font-size: 1.5rem;
+  line-height: 1.3;
+  padding-bottom: .55rem;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 1.2rem;
+}
+.entries li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 1.5rem;
+  align-items: baseline;
+}
+.entries li + li { margin-top: 1.35rem; }
+h3 { font-size: 1.2rem; font-weight: 700; }
+.when { color: var(--muted); font-size: 1.05rem; }
+.entries p { grid-column: 1 / -1; }
+.small li + li { margin-top: .5rem; }
+
+/* The things to play with, run by play.js */
+.play figure + figure { margin-top: 3rem; }
+.play figure > p { margin-top: .2rem; }
+.play svg { display: block; }
+.play text { fill: var(--muted); font-size: .95rem; }
+.play circle { fill: var(--link); fill-opacity: .55; stroke: var(--link); }
+.play .plot, .play .board { margin-top: 1rem; }
+.play .says { margin-top: .7rem; min-height: 3em; text-align: center; }
+.play figcaption { text-align: center; }
+.play .shaky { fill: var(--bg); fill-opacity: 1; }
+.rule { stroke: var(--line); }
+.guess { fill: none; stroke: var(--link); stroke-width: 2; stroke-dasharray: 6 5; }
+.mid { stroke: var(--ink); stroke-width: 2; }
+.slide { display: flex; align-items: center; gap: .8rem; max-width: 32rem; margin: 0 auto; }
+.slide input { flex: 1; min-width: 0; accent-color: var(--link); height: 2rem; }
+.board { cursor: pointer; touch-action: manipulation; }
+.board:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; border-radius: 4px; }
+.job { fill: var(--link); fill-opacity: .22; stroke: var(--link); }
+.ghost { fill: none; stroke: var(--link); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.play .next { display: flex; align-items: center; gap: .7rem; height: 4.6rem; margin-top: .4rem; }
+.later { opacity: .4; }
+.row { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+.row button { padding: .3rem .9rem; border: 1px solid var(--line); border-radius: 6px; background: none; color: inherit; font: inherit; cursor: pointer; }
+.row button:hover:enabled { border-color: var(--link); color: var(--link); }
+.row button:disabled { opacity: .4; cursor: default; }
+.row button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+
+footer {
+  margin-top: auto;
+  padding-top: 4rem;
+  text-align: center;
+  color: var(--muted);
+}
+/* Made by art/waves.py */
+.wave {
+  display: block;
+  width: 100%;
+  height: clamp(11rem, 34vw, 40rem);
+  margin-top: .5rem;
+  object-fit: cover;
+  object-position: right top;
+}
+
+@media (max-width: 38rem) {
+  main { padding-top: 2.5rem; }
+  .note { min-height: 3em; }
+  .attention .modes button { font-size: 1.05rem; }
+  .intro { grid-template-columns: 1fr; gap: 1.4rem; }
+  .photo { order: -1; width: 8rem; margin-top: 0; }
+  h1 { font-size: 2.35rem; }
+  
