@@ -34,6 +34,7 @@ document.querySelector('.play').hidden = false;
     const x = t => L + (t - FROM) / (TO - FROM) * (w - L - R);
     const y = m => T + (Math.log(HIGH) - Math.log(m)) / (Math.log(HIGH) - Math.log(LOW)) * (h - T - B);
     const r = ratioOf(+slider.value);
+    slider.style.setProperty('--at', (+slider.value + 30) / 60);
     let line = `M${x(last.t)} ${y(last.min)}`;
     for (let k = .1; k < 40; k += .1) {
       const t = last.t + daysFor(k, r) * DAY, m = last.min * 2 ** k;
@@ -115,7 +116,7 @@ document.querySelector('.play').hidden = false;
     for (const p of placed) s += box(p.g, p.start, p.job, 'job');
     if (job && row !== null) s += box(row, put(free, row, job).start, job, 'ghost');
     board.innerHTML = `<svg width="${w}" height="${h + 1}">${s}</svg>`;
-    next.innerHTML = '';
+    next.innerHTML = 'All placed.';
     if (job) {
       const u = 11, show = jobs.slice(placed.length, placed.length + 4);
       next.innerHTML = 'Next: ' + show.map((j, i) => `<svg width="${j.hours * u + 2}" height="${j.gpus * u + 2}"${i ? ' class="later"' : ''}><rect class="job" x="1" y="1" width="${j.hours * u}" height="${j.gpus * u}" rx="2"/></svg>`).join('');
